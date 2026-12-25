@@ -1,0 +1,19 @@
+// .devcontainer/devcontainer.json
+{
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "remoteUser": "node",
+  "forwardPorts": [5173, 8000],
+  "mounts": [
+    "source=claude-code-config,target=/home/node/.claude,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/node/.claude",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "DISABLE_AUTOUPDATER": "1",
+    "UV_LINK_MODE": "copy"
+  },
+  "postCreateCommand": "sudo chown -R node:node /home/node/.claude ${containerWorkspaceFolder}"
+}
