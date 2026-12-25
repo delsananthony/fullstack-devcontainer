@@ -4,6 +4,10 @@
     "dockerfile": "Dockerfile",
     "context": "."
   },
+  "runArgs": [
+    "--name", 
+    "my-devcontainer"
+  ],
   "remoteUser": "node",
   "forwardPorts": [5173, 8000],
   "mounts": [

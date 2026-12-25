@@ -18,9 +18,7 @@ class TodoRepository:
         ).all()
 
     def get_visible(self, id: int) -> Todo | None:
-        return self.db.scalar(
-            select(Todo).where(Todo.id == id, Todo.hide.is_(False))
-        )
+        return self.db.scalar(select(Todo).where(Todo.id == id, Todo.hide.is_(False)))
 
     def add(self, todo: Todo) -> None:
         self.db.add(todo)

@@ -14,6 +14,16 @@ API docs: http://localhost:8000/docs
 
 Data is stored in `todo.db`.
 
+## Test and lint
+
+```sh
+uv run pytest
+uv run ruff check --fix
+uv run ruff format
+```
+
+Tests use temporary databases, never `todo.db`.
+
 ## Settings
 
 Set these as environment variables:
